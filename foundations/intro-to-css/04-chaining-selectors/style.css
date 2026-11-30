@@ -1,1 +1,14 @@
 /* Add CSS Styling */
+
+
+/* Match the image that has both avatar and proportioned. */
+.avatar.proportioned {
+    width: 300px;
+    height: auto;
+}
+
+/* Match the image that has both avatar and distorted. */
+.avatar.distorted {
+    width: 200px;
+    height: 400px;
+}
