@@ -6,15 +6,45 @@ body {
 .card {
   width: 400px;
   background: white;
+
+  /* Leave 16px above and below the card and center it horizontally. */
   margin: 16px auto;
+
+  /* Show a white edge around the blue sections. */
+  padding: 8px;
 }
 
+/* The comma gives all three sections the same background. */
 .title,
 .content,
 .button-container {
   background: dodgerblue;
 }
 
+.title {
+  /* Size the heading and leave a white gap below it. */
+  font-size: 16px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.content {
+  /* Two padding values mean top/bottom first, then left/right. */
+  padding: 16px 8px;
+  margin-bottom: 8px;
+}
+
+.button-container {
+  /* Center the text above the button. */
+  text-align: center;
+  padding: 8px;
+}
+
 button {
   background: white;
+
+  /* Give the button its own line and center it with auto margins. */
+  display: block;
+  margin: 0 auto;
+  padding: 8px 24px;
 }
