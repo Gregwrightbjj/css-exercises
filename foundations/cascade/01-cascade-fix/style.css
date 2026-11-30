@@ -2,39 +2,55 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* The comma means either class matches. Both paragraphs get
+   black, extra-bold text from this rule. */
 .para,
 .small-para {
   color: hsl(0, 0%, 0%);
   font-weight: 800;
 }
 
+/* Both paragraphs have the para class, so both match this size rule. */
+.para {
+  font-size: 22px;
+}
+
+/* Only the second paragraph also has small-para.
+   Each size selector has one class, so this later rule wins for it. */
 .small-para {
   font-size: 14px;
   font-weight: 800;
 }
 
-.para {
-  font-size: 22px;
-}
-
-.confirm {
-  background: green;
-  color: white;
-  font-weight: bold;
-} 
-
+/* Confirm and Cancel both have the button class.
+   This gives both buttons their starting colors and 20px text. */
 .button {
   background-color: rgb(255, 255, 255);
   color: rgb(0, 0, 0);
   font-size: 20px;
 }
 
-.child {
+/* Confirm also has the confirm class. Both selectors have one class,
+   so this later rule wins for Confirm's background and text color.
+   Confirm still gets its 20px font size from .button. */
+.confirm {
+  background: green;
+  color: white;
+  font-weight: bold;
+}
+
+/* The nested div has class="text child".
+   With no space, .text.child requires both classes on the same element.
+   Two classes beat the one class and one tag name in div.text. */
+.text.child {
   color: rgb(0, 0, 0);
   font-weight: 800;
   font-size: 14px;
 }
 
+/* This matches every div with the text class, including the nested div.
+   The outer divs use these values. The nested div gets its size and
+   weight from the more specific .text.child rule above. */
 div.text {
   color: rgb(0, 0, 0);
   font-size: 22px;
