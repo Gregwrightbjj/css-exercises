@@ -18,8 +18,37 @@ body {
 .modal {
   background: white;
   width: 480px;
+  /* Match the gap beside the icon to the padding around the card. */
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  max-width: calc(100% - 64px);
   border-radius: 10px;
   box-shadow: 2px 4px 16px rgba(0,0,0,.2);
+}
+
+.modal-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  /* Put the heading and close button at opposite ends of one row. */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 16px;
 }
 
 .icon {
@@ -27,6 +56,8 @@ body {
   font-size: 26px;
   font-weight: 700;
   background: lavender;
+  /* Keep the circle round when the text needs more room. */
+  flex-shrink: 0;
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -43,6 +74,7 @@ body {
   font-size: 16px;
   height: 24px;
   width: 24px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
